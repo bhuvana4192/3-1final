@@ -5,7 +5,7 @@ export default function ChefsPage({ cooks, loading, onAddToCart }) {
 
   return (
     <div className="chefs-page">
-      <h2>Our Chefs</h2>
+      <h2>Dishes</h2>
       {cooks.length === 0 ? (
         <p>No chefs registered yet.</p>
       ) : (
