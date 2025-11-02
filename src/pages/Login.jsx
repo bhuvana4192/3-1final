@@ -1,6 +1,7 @@
 // src/pages/Login.jsx
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import API_URL from '../config';  // ADD THIS LINE
 import "./Login.css";
 
 export default function Login({ onLogin }) {
@@ -29,7 +30,7 @@ export default function Login({ onLogin }) {
         ? formData 
         : { email: formData.email, password: formData.password };
 
-      const res = await fetch(`http://localhost:5000/api/auth${endpoint}`, {
+      const res = await fetch(`${API_URL}/api/auth${endpoint}`, {  // UPDATED THIS LINE
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

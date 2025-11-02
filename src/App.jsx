@@ -7,6 +7,7 @@ import Login from "./pages/Login";
 import RegisterCook from "./pages/RegisterCook";
 import ChefsPage from "./pages/ChefsPage";
 import Cart from "./pages/Cart";
+import API_URL from './config';  // ADD THIS LINE
 
 export default function App() {
   const [cartItems, setCartItems] = useState([]);
@@ -24,7 +25,7 @@ export default function App() {
   useEffect(() => {
     const fetchCooks = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/cooks");
+        const res = await fetch(`${API_URL}/api/cooks`);  // UPDATED
         const data = await res.json();
         setCooks(data);
       } catch (err) {
@@ -58,7 +59,7 @@ export default function App() {
         image: cookData.image || "",
       };
 
-      const res = await fetch("http://localhost:5000/api/cooks", {
+      const res = await fetch(`${API_URL}/api/cooks`, {  // UPDATED
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -68,6 +69,7 @@ export default function App() {
 
       const savedCook = await res.json();
       setCooks((prev) => [...prev, savedCook]);
+      alert("Cook registered successfully!");  // ADDED SUCCESS MESSAGE
     } catch (err) {
       console.error(err);
       alert("Something went wrong!");
